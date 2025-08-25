@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tobacco Disease Predictor</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #d4f5c9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+    }
+    .container {
+      background: #ffffffd9;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 500px;
+      max-width: 90%;
+      text-align: center;
+      transition: 0.3s ease-in-out;
+      backdrop-filter: blur(5px);
+    }
+    .container:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+    h1 {
+      font-size: 2.3rem;
+      color: #2e7d32;
+      margin-bottom: 25px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+    form input[type="file"] {
+      margin: 20px 0;
+      padding: 10px;
+      border: 2px dashed #81c784;
+      border-radius: 10px;
+      width: 100%;
+      background-color: #f0fff0;
+      transition: border-color 0.3s;
+      cursor: pointer;
+    }
+    form input[type="file"]:hover {
+      border-color: #2e7d32;
+    }
+    form input[type="submit"] {
+      background: #388e3c;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+    }
+    form input[type="submit"]:hover {
+      background-color: #2e7d32;
+    }
+    .result {
+      margin-top: 25px;
+      padding: 15px;
+      background-color: #e8f5e9;
+      border-left: 6px solid #4caf50;
+      color: #2e7d32;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .preview {
+      margin-top: 20px;
+    }
+    .preview img {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .preview img.result-preview {
+      max-width: 200px;
+      margin-top: 10px;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    .footer a {
+      color: #2e7d32;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 500px) {
+      .container {
+        padding: 25px;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🍃 Tobacco Disease Predictor</h1>
+    <form action="/predict" method="post" enctype="multipart/form-data">
+      <input type="file" name="image" accept="image/*" required />
+      <div class="preview">
+        <img id="preview-img" style="display:none;" />
+      </div>
+      <input type="submit" value="🔍 Predict" />
+    </form>
+
+    {% if prediction %}
+      <div class="result">
+         Prediction Result: <strong>{{ prediction }}</strong>
+      </div>
+    {% endif %}
+
+    {% if filename %}
+      <div class="preview">
+        <img src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Uploaded Leaf Image" class="result-preview" />
+      </div>
+    {% endif %}
+
+    <div class="footer">
+      Made by <a href="#">🌱CodeLeaf Duo</a>
+    </div>
+  </div>
+
+  <script>
+    const input = document.querySelector('input[type="file"][name="image"]');
+    const previewImg = document.getElementById('preview-img');
+
+    input.addEventListener('change', function () {
+      const file = this.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          previewImg.src = e.target.result;
+          previewImg.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      } else {
+        previewImg.src = '';
+        previewImg.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
